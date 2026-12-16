@@ -17,6 +17,15 @@ h2. Install
 bc. $ npm install github:lucasfloripes/textile-js
 
 
+h2. Local development
+
+bc. npm ci
+npm run dev
+
+Open "the local editor":http://127.0.0.1:3001/ in your browser. Saving changes in @src/@ or @docs/@ reloads the page. Webpack serves the parser from memory and leaves the production files untouched.
+
+Run @npm run test:watch@ in a second terminal to rerun tests when source or test files change. Use @npm test@ for a single run, @npm run lint@ to check style and @npm run build@ to update the production bundles in @lib/@ and @docs/@.
+
 h2. The @textile@ function
 
 The basic interface mimics "marked":https://github.com/chjj/marked, the popular markdown parser. So if you use that in your project then you can support Textile as well with minimal effort.
