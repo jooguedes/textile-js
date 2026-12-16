@@ -204,4 +204,10 @@ These need the "Redmine syntax" toggle (or textile.presets.redmine):
 > quoted line
 >> nested quote
 
+{{collapse(Show evidence)
+
+* First item
+* Second item
+}}
+
 Bare links: http://www.redmine.org www.redmine.org someone@example.com

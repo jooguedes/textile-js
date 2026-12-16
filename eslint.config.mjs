@@ -12,7 +12,7 @@ const withoutTypescriptRules = config => ({
 
 export default [
   {
-    ignores: [ 'lib/*', 'coverage/*', 'node_modules/*' ]
+    ignores: [ 'lib/*', 'docs/textile.js', 'coverage/*', 'node_modules/*' ]
   },
   eslint.configs.recommended,
   withoutTypescriptRules(borgarLint.config.recommended),
