@@ -19,6 +19,7 @@ const defaults = {
   autolink: false,
   // lines starting with ">" become (nested) blockquotes
   quoteLines: false,
+  collapse: false,
   // give headings an id derived from their text
   headingIds: false,
   // replace a {{toc}} or {{>toc}} paragraph with a table of contents (implies headingIds)
@@ -64,6 +65,7 @@ textile.presets = {
   redmine: Object.freeze({
     autolink: true,
     quoteLines: true,
+    collapse: true,
     headingIds: true,
     toc: true
   })

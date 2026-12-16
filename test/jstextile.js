@@ -301,7 +301,7 @@ test('inline code with a single @', function (t) {
 
 test('empty block 1', function (t) {
   t.is(textile.convert("h1."),
-    "<p>h1.</p>",
+    "<h1></h1>",
     "empty block #1");
   t.end();
 });

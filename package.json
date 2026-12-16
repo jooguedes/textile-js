@@ -4,12 +4,13 @@
   "author": "Borgar Þorsteinsson <borgar@borgar.net>",
   "version": "2.2.0",
   "scripts": {
-    "build": "webpack --mode production",
+    "build": "webpack --mode production && node -e \"require('fs').copyFileSync('lib/textile.js', 'docs/textile.js')\"",
     "start": "webpack --mode development --watch",
-    "dev": "nodemon -w test -w src -x 'tape 'test/*.js'|tap-min'",
+    "dev": "webpack serve --mode development",
     "test": "tape test/*js | tap-min",
     "lint": "eslint . bin/textile",
-    "coverage": "nyc --reporter html --reporter text tape test/*js"
+    "coverage": "nyc --reporter html --reporter text tape test/*js",
+    "test:watch": "nodemon --legacy-watch --watch src --watch test --ext js,json --exec \"tape test/*.js\""
   },
   "main": "./lib/textile.js",
   "bin": "./bin/textile",
@@ -42,11 +43,13 @@
     "babel-loader": "^10.1.1",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
+    "nodemon": "^3.1.14",
     "nyc": "^18.0.0",
     "tap-min": "^3.0.0",
     "tape": "^5.10.3",
     "terser-webpack-plugin": "^5.6.1",
     "webpack": "^5.112.2",
-    "webpack-cli": "^7.3.1"
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.4.0"
   }
 }
