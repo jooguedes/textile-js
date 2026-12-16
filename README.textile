@@ -51,6 +51,7 @@ Works only when @showOriginalLineNumber@ option is enabled.|
 The function receives a JsonML node (JsonML sub-tree), and returns it with modifications.|
 |idPrefix|@string@ or @boolean@|@false@|Prefix footnote ids so several documents can share a page: @fn1@ becomes @fn-PREFIX-1@ (and @fnr1@ becomes @fnr-PREFIX-1@). @true@ picks a random prefix per call.|
 |lineOffset|@integer@|@0@|Line number offset of the first char in input text, for @showOriginalLineNumber@ option.|
+|collapse|@boolean@|@false@|A @{{collapse(Title)@ line opens a collapsible section. Close it with @}}@ on its own line. The body supports Textile.|
 |quoteLines|@boolean@|@false@|Lines starting with @>@ become a blockquote; @>>@ nests one level deeper. The quoted text is parsed as regular Textile.|
 |renderers|<pre><code>[
     content: function(
@@ -68,12 +69,12 @@ For tags inlined inside textile source, a HTML attribute @data-line-end@ is adde
 
 h3. Presets
 
-@textile.presets.redmine@ turns on the extensions documented in "Redmine's Textile guide":https://www.redmine.org/projects/redmine/wiki/RedmineTextFormattingTextile (@autolink@, @quoteLines@, @headingIds@ and @toc@):
+@textile.presets.redmine@ turns on the extensions documented in "Redmine's Textile guide":https://www.redmine.org/projects/redmine/wiki/RedmineTextFormattingTextile (@autolink@, @quoteLines@, @collapse@, @headingIds@ and @toc@):
 
 bc. textile.convert(source, textile.presets.redmine);
 textile.convert(source, { ...textile.presets.redmine, breaks: false });
 
-Redmine-specific links that need the application's data (@#123@ issues, @[[Wiki page]]@, @r758@ commits, @attachment:file.zip@...) and macros other than @{{toc}}@ are not handled by the parser; the @hooks@ option is the place to resolve them.
+Redmine-specific links that need the application's data (@#123@ issues, @[[Wiki page]]@, @r758@ commits, @attachment:file.zip@...) and macros other than @{{toc}}@ and @{{collapse}}@ are not handled by the parser; the @hooks@ option is the place to resolve them.
 
 h2. Usage
 

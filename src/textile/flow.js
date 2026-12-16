@@ -44,6 +44,7 @@ const reBlockExtended = re.compile(/^(.*?)($|\r?\n(?=[:txlisthd:])|\r?\n+(?=[:tx
 const reBlockNormalPre = re.compile(/^(.*?)($|\r?\n(?:\s*\n|$)+)/, 's');
 const reBlockExtendedPre = re.compile(/^(.*?)($|\r?\n+(?=[:txblocks:][:txattr:]\.))/, 's');
 
+const reCollapse = /^\{\{collapse(?:\(([^\n]*)\))?[ \t]*\r?\n/i;
 const reQuoteLines = /^(?:>[^\n]*(?:\r?\n|$))+(?:[^\S\n]*\r?\n)*/;
 const reRuler = /^(---+|\*\*\*+|___+)(\r?\n\s+|$)/;
 const reLinkRef = re.compile(/^\[([^\]]+)\]((?:https?:\/\/|\/)\S+)(?:\s*\n|$)/);
@@ -161,6 +162,27 @@ function parseFlow (src, options, lineOffset) {
 
     // add linebreak
     list.linebreak();
+
+    if (options.collapse && (m = reCollapse.exec(src))) {
+      const markers = /^(?:\{\{collapse(?:\([^\n]*\))?[ \t]*|\}\}[ \t]*)\r?$/gim;
+      markers.lastIndex = m[0].length;
+      let depth = 1;
+      let marker;
+      while ((marker = markers.exec(src))) {
+        depth += marker[0][0] === '{' ? 1 : -1;
+        if (!depth) { break; }
+      }
+      if (marker) {
+        const line = charPosToLine ? charPosToLine[src.getSlot()] : 0;
+        const attr = addLineNumber(null, options, charPosToLine, 0, src.getSlot());
+        const body = src.slice(m[0].length, marker.index).replace(/\r?\n$/, '');
+        const title = (m[1] || '').trim() || 'Details';
+        const content = parseFlow(body, options, line + 1);
+        list.add([ 'details', attr, '\n', [ 'summary', title ], '\n', ...content, '\n' ]);
+        src.advance(markers.lastIndex);
+        continue;
+      }
+    }
 
     // named block
     if ((m = reBlock.exec(src))) {
@@ -423,6 +445,17 @@ function parseFlow (src, options, lineOffset) {
 
     // paragraph
     m = reBlockNormal.exec(src);
+    if (options.quoteLines || options.collapse) {
+      const boundary = /\r?\n(?=>|\{\{collapse(?:\(|[ \t]*$))/gim;
+      let next;
+      while ((next = boundary.exec(m[1]))) {
+        if (src.slice(boundary.lastIndex, boundary.lastIndex + 1) === '>' ? options.quoteLines : options.collapse) {
+          m[0] = m[1].slice(0, boundary.lastIndex);
+          m[1] = m[1].slice(0, next.index);
+          break;
+        }
+      }
+    }
     list.merge(paragraph(m[1], 'p', addLineNumber({}, options, charPosToLine, 0, src.getSlot()), '\n', options, charPosToLine, src.getSlot()));
     src.advance(m[0]);
   }

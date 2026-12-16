@@ -254,6 +254,11 @@ function parsePhrase (src, options, charPosToLine, charOffset) {
     if ((boundary && (m = reLink.exec(src))) ||
                        (m = reLinkFenced.exec(src))) {
       src.advance(m[0]);
+      // A closing bracket in a URL template belongs to the link.
+      if (src.startsWith('>') && /<[A-Za-z0-9_-]+$/.test(m[2]) && m[0][0] === '"') {
+        m[2] += '>';
+        src.advance(1);
+      }
       let title = m[1].match(reLinkTitle);
       let inner = (title) ? m[1].slice(0, m[1].length - title[0].length) : m[1];
       if ((pba = parseAttr(inner, 'a'))) {
