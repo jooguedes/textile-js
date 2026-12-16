@@ -13,8 +13,15 @@ module.exports = {
     umdNamedDefine: true,
     globalObject: 'this'
   },
+  devServer: {
+    host: '127.0.0.1',
+    port: 3001,
+    static: { directory: path.resolve('./docs') },
+    devMiddleware: { publicPath: '/' },
+    hot: false,
+    liveReload: true
+  },
   optimization: {
-    minimize: true,
     minimizer: [ new TerserPlugin({ extractComments: false }) ]
   },
   module: {

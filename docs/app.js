@@ -29,7 +29,7 @@
 
   const redmine = getElm('#redmine');
   try {
-    redmine.checked = localStorage.getItem('textile-dingus-redmine') === '1';
+    redmine.checked = localStorage.getItem('textile-dingus-redmine') !== '0';
   }
   catch {
     // storage may be unavailable

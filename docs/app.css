@@ -491,3 +491,4 @@ textarea:focus {
     height: 60vh;
   }
 }
+#text_preview summary { cursor: pointer; font-weight: bold; }

@@ -113,3 +113,29 @@ test('redmine preset', function (t) {
     '<h1 id="Title">Title</h1>\n<ul class="toc">\n\t<li><a href="#Title">Title</a></li>\n</ul>\n<blockquote>\n<p>see <a href="http://www.redmine.org">www.redmine.org</a></p>\n</blockquote>');
   t.end();
 });
+
+test('Redmine blocks directly after a paragraph', function (t) {
+  t.is(textile.convert('intro\n> quoted\nafter', redmine),
+    '<p>intro</p>\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<p>after</p>');
+  t.is(textile.convert('intro\n{{collapse(Ver evidência)\n\n*texto*\n}}\nafter', redmine),
+    '<p>intro</p>\n<details>\n<summary>Ver evidência</summary>\n<p><strong>texto</strong></p>\n</details>\n<p>after</p>');
+  t.end();
+});
+
+test('collapse boundaries, nesting and escaping', function (t) {
+  const source = '{{collapse\nbody\n}}';
+  t.is(textile.convert(source), '<p>{{collapse<br />\nbody<br />\n}}</p>');
+  t.is(textile.convert('{{collapse(title)\nbody', redmine), '<p>{{collapse(title)<br />\nbody</p>');
+  t.is(textile.convert('bc. ' + source, redmine), '<pre><code>' + source + '</code></pre>');
+  t.is(textile.convert('{{collapse(<x> & y)\n' + source + '\n}}', redmine),
+    '<details>\n<summary>&lt;x&gt; &amp; y</summary>\n<details>\n<summary>Details</summary>\n<p>body</p>\n</details>\n</details>');
+  t.is(textile.convert(source, { collapse: true, showOriginalLineNumber: true }),
+    '<details data-line="0">\n<summary>Details</summary>\n<p data-line="1">body</p>\n</details>');
+  t.end();
+});
+
+test('link templates retain the closing bracket', function (t) {
+  t.is(textile.convert('"PR #<NUMERO_DO_PR>":https://x.org/<NUMERO_DO_PR>.', redmine),
+    '<p><a href="https://x.org/&lt;NUMERO_DO_PR&gt;">PR #&lt;NUMERO_DO_PR&gt;</a>.</p>');
+  t.end();
+});
